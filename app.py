@@ -38,9 +38,9 @@ def predict():
         region = request.form["region"].lower()
         charges = float(request.form["charges"])
         ## encode 
-        sex = sex_map[sex]
-        smoker = smoker_map[smoker]
-        region = region_map[region]
+        sex = sex_map.get(sex)
+        smoker = smoker_map.get(smoker)
+        region = region_map.get(region)
         df = pd.DataFrame({
             "age": [age] , 
             "sex" : [sex] , 
@@ -66,7 +66,7 @@ def predict():
             "bmi_smoker " , 
             "bmi_age" 
         ]]
-        prediction = model.predict(df)[0]
+        prediction =    model.predict(df)[0]
         probability = model.predict_proba(df)[0][1]
         if prediction == 1 : 
             result = "Insurance Claim"
@@ -80,9 +80,9 @@ def predict():
     except Exception as e : 
         return render_template ("result.html" , 
                                 prediction = "Error" , 
-                                probability = str(e))    
+                                probability =  0 )    
         
         
 if  __name__ == "__main__"  : 
-    app.run(debug = True)      
+    app.run(debug = True , port= 5001)      
         
