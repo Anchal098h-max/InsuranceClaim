@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+     <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background : #f4f7fb ; 
+        }
+        .card {
+            margin-top: 10px;
+            border-radius: 15px;
+        }
+        .result-title {
+            font-size : 32px ; 
+            font-weight: bold;
+        }
+        .probability {
+            font-size: 24px;
+            color:  #0d6efd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card shadow-lg p-5 text-center result-card">
+            <h1 class="result-title mb-4">
+                Prediction Result
+            </h1>
+             {% if prediction == "Insurance Claim" %}
+             <h2 class="text-danger"> {{ prediction}}</h2>
+             {% elif prediction == "No Insurance Claim" %}
+             <h2 class="text-success"> {{prediction}}</h2>
+             {% else %}
+             <h2 class="text-warning"> {{prediction}}</h2>
+             {% endif%}
+             <hr>
+             <h3 >Prediction Probability</h3>
+             <p class="probability">{{probability}}% </p>
+             <div class="progress mt-3">
+                <div 
+                class="progress-bar"
+                role="progressbar" 
+                style="width: {{ probability }}%">
+                  {{probability}} %
+            
+             </div>
+        </div  class  = "text-center mt-4" >
+        <a href="/" class="btn btn-primary">
+               Predict Again
+</a>
+       
+    </div>
+    
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+body{
+    background: #f4f7fb; 
+    font-family: Arial , Helvetica , sans-serif; 
+}
+.card {
+    border-radius: 15px ; 
+    border:none;
+}
+.main-card {
+    margin-top: 80px;
+}
+.result-card {
+    margin-top: 80px;
+}
+.result-title{
+    font-size:32px;
+    font-weight: bold;
+    color: #0d6efd;
+}
+.probability {
+    font-size: 24px;
+    font-weight: bold;
+    color: #198754;
+}
+
+.btn-primary{
+    border-radius: 10px;
+    padding: 10px 25px;
+    
+}
+
+.form-control, 
+.form-select{
+    border-radius: 10px;
+}
+.progress{
+    height: 30px;
+    border-radius: 15px;
+}
+.progress-bar{
+    font-size: 16px;
+    font-weight: bold;
+}
+.shadow-lg{
+    box-shadow: 0px 10px 25px rgba( 0 , 0 ,0, 0.15 )!important;
+}
