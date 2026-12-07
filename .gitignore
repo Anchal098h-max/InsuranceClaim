@@ -17,3 +17,10 @@ __pycache__/
 *.pkl
 *.joblib
 catboost_info/
+venv/
+myenv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+.DS_Store
